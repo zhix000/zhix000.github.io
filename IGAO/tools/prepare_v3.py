@@ -41,7 +41,7 @@ def main():
         ('A parrot on a perch', CASES/'vis_sd14_comparison/assets/098/baseline.png', CASES/'vis_sd14_comparison/assets/098/optimized.png'),
         ('A sign that says Deep Learning', CASES/'vis_sd3_comparison_2023/assets/064/baseline.png', CASES/'vis_sd3_comparison_2023/assets/064/optimized.png'),
         ('A cow in a pasture', CASES/'vis_sd3_comparison/assets/048/baseline.png', CASES/'vis_sd3_comparison/assets/048/optimized.png'),
-        ('Green peppers', TEMP/'codex-clipboard-59ecee78-1083-4565-804f-78924eeb9e7e.png', TEMP/'codex-clipboard-63d874c7-8f30-4d44-8610-d3ec4f2cb4c2.png'),
+        ('A green pepper', TEMP/'codex-clipboard-59ecee78-1083-4565-804f-78924eeb9e7e.png', TEMP/'codex-clipboard-63d874c7-8f30-4d44-8610-d3ec4f2cb4c2.png'),
     ]
     for n,(prompt,base,optimized) in enumerate(pairs,2):
         record={'id':n, 'prompt':prompt}

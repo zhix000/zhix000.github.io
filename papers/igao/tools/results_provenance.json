@@ -1,0 +1,8 @@
+{
+  "quality": "Main paper Table 2, PDF p6",
+  "composition": "Main paper Table 4, PDF p7",
+  "fidelity": "Main paper Table 3, PDF p6",
+  "ablation": "Main paper Table 6, PDF p8",
+  "efficiency": "Supplement Table S14, PDF p18",
+  "model_names": "Retained only in scientific evaluation, not in example presentation."
+}

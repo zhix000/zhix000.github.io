@@ -30,11 +30,13 @@
   summary: "Psychology-inspired, plug-and-play quality grading with interpretable unimodal quality distributions."
   citation: "arXiv preprint arXiv:2512.22780, 2025."
   image: "/images/agqg.png"
+  method_image: "/images/agqg-method.png"
   image_alt: "Two-branch Arithmetic GRM based Quality Grading framework"
   figure_caption: "Psychology-inspired quality grading"
   paper_url: "https://arxiv.org/abs/2512.22780"
   bib_file: "/files/liao2025plug.bib"
   project: "https://agqggithubio.vercel.app/"
+  
   bibtex: |
     @article{liao2025plug,
       title={Plug In, Grade Right: Psychology-Inspired AGIQA},

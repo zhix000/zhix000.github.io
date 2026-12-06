@@ -1,0 +1,564 @@
+{
+  "revision": 2,
+  "paper": "CVPR2027.pdf",
+  "figures": {
+    "introduction": {
+      "pdf_page": 1,
+      "xref": 182
+    },
+    "aamp": {
+      "pdf_page": 3,
+      "xref": 244
+    },
+    "framework": {
+      "pdf_page": 4,
+      "xref": 350
+    },
+    "csgr": {
+      "pdf_page": 5,
+      "xref": 424
+    },
+    "structured_attention": {
+      "pdf_page": 13,
+      "xref": 670
+    },
+    "additional_rebalancing": {
+      "pdf_page": 18,
+      "xref": 771
+    }
+  },
+  "iqa": [
+    {
+      "id": 125,
+      "prompt": "a sphere",
+      "source": "compare_125.png",
+      "source_sha256": "201e8f3b310756bcdd9951d2c2e633a348228d166d4b1d714028848e36fcd240",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 175,
+      "prompt": "a wood cabin",
+      "source": "compare_175.png",
+      "source_sha256": "05aa0ef92753c91ef0ee3081a2dee8cac66740aa41ff08091b4ccaee187a760e",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 227,
+      "prompt": "a kachina doll",
+      "source": "compare_227.png",
+      "source_sha256": "da2936e69098f015f7959166614d35a56842622c8ce7b0b1203d822fc7cea6f8",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 202,
+      "prompt": "a tree",
+      "source": "compare_202.png",
+      "source_sha256": "fcc9f15a85c31545178d9f2e0b05221b21fac8803bb34c050db69f19fb7d624e",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 237,
+      "prompt": "a shoe",
+      "source": "compare_237.png",
+      "source_sha256": "ab6f14241d94cefdb68f5cee713bcd13e8ee55bdb655041b5586bc14cb16922e",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 238,
+      "prompt": "a plant",
+      "source": "compare_238.png",
+      "source_sha256": "9bae081eb7b9d7f2db1459e5b508f68cee7817ba5072038a612fd3a31c024cc8",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 151,
+      "prompt": "a mountain",
+      "source": "compare_151.png",
+      "source_sha256": "61e0b9df1affd99d4113ec9ad34f53fcfca88a37e7eba3005976c893f5662b89",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 152,
+      "prompt": "a bird",
+      "source": "compare_152.png",
+      "source_sha256": "2572dec1b5695da36a6042a86da1e7d9f6063b1dcb582c981a402ec2fa7427f8",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 176,
+      "prompt": "a clock tower",
+      "source": "compare_176.png",
+      "source_sha256": "8f17d36c2990d8f6e41f8bd4a5b161d8af42e8c7bc029358c12b3332bc9db083",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 223,
+      "prompt": "a turtle",
+      "source": "compare_223.png",
+      "source_sha256": "af5d7917db1eb369e405770d18799a8f94ad3c8a771aff4578e786a49d6642c6",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 239,
+      "prompt": "a flower",
+      "source": "compare_239.png",
+      "source_sha256": "606c0e3ef923e1696add077f8c022d90b533e8940c5075aceaf0cebc4e9d0ac3",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 193,
+      "prompt": "a stone path",
+      "source": "compare_193.png",
+      "source_sha256": "c13679be8c4b8e3cf94f4d1c9626ea0ea2a19cbb4f3df7da61f2aa8454c63a41",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 118,
+      "prompt": "a fish",
+      "source": "compare_118.png",
+      "source_sha256": "947a32395ababf1f623aee3168c8eb70bd78f8d5d250678067d66c71b7f6355f",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 222,
+      "prompt": "a lizard",
+      "source": "compare_222.png",
+      "source_sha256": "b0e1b3856ebc4564f6dc3af1e051718f4fec79aa4598c6afb2a2cd987ef5a60d",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 102,
+      "prompt": "a whale",
+      "source": "compare_102.png",
+      "source_sha256": "facee923badd8e0dc9b862d3f96ffaef396e0d1692185826c4a233d41439b12a",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 192,
+      "prompt": "an ostrich",
+      "source": "compare_192.png",
+      "source_sha256": "2ec667256db2119cd36defd967efd856e74cff52e2a49034da5201db1a77ec11",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 264,
+      "prompt": "a girl",
+      "source": "compare_264.png",
+      "source_sha256": "1c680f50bb6b4a5642c08c6c96dd2b882c73f123dd4cb492a672d2f6f12cb1a2",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 106,
+      "prompt": "a cat",
+      "source": "compare_106.png",
+      "source_sha256": "32fc4e3620caf82fe9066c3ed60403c967347be3017c3b27540b308c9841c8f4",
+      "supplement": true,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 76,
+      "prompt": "a robot",
+      "source": "compare_76.png",
+      "source_sha256": "0db2fe321336464e2350bf4c4346edea51ef74eb7e972136b82293b5360ce70b",
+      "supplement": false,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    },
+    {
+      "id": 38,
+      "prompt": "an F1",
+      "source": "compare_38.png",
+      "source_sha256": "1ba7367a36f4b40d09bfa52fb1cd0bb81ece19a272f5746af1676e88200bbdd8",
+      "supplement": false,
+      "native_resolution": [
+        256,
+        256
+      ],
+      "lossless_crops": true
+    }
+  ],
+  "attention": [
+    {
+      "public_id": 1,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 98,
+      "optimized_sha256": "2c4020cf3db3f9a30cefc4a6f6123a8620c110714ea2c15b6db589130aa09ac5",
+      "baseline_sha256": "9e43a7056ebd503a9f78973943a5c8fb92f16bf5fd065247f385394e00b2e525",
+      "round": 2,
+      "iteration_count": 5,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 2,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 20,
+      "optimized_sha256": "81585b0e40fb83d02cc0572b281f65b6e9313650c3e967ae3acaffc3b9d4b2f3",
+      "baseline_sha256": "0cdc6d856e3cc41b244c99865a7951583dfcf6a10e47e6a788dbf6d1e388fbd4",
+      "round": 0,
+      "iteration_count": 2,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 3,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 80,
+      "optimized_sha256": "cc0b7589f0234e73c15e7c7b549d64e8e3f27fcd547e701fbc706dc535305a6b",
+      "baseline_sha256": "36289adf63995eadb34f6ca00debc42c7f5bf0abd6c9868214209c84c66d4bff",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 4,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 93,
+      "optimized_sha256": "7aac0bd14c6c6156b87a6a43a6aad8ee01b0144b50a6d7e323c11dfa405e5c8e",
+      "baseline_sha256": "1033879373398f3bf28a85008b66506d171074e55783df3cd544e22ca2c423f7",
+      "round": 2,
+      "iteration_count": 5,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 5,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 3,
+      "optimized_sha256": "3aa2a3c3efe094b3c6e8a93db5103ff4f46e8d6bc337d8e4404da87ebe79280c",
+      "baseline_sha256": "711f381a6ce8500b3e3e51488d17323d60dd6f2d5e69a8ff106400402ebd0f37",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 6,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 96,
+      "optimized_sha256": "83b2d480581e2ad51bb0fbe66668eede6c4d9e7b69829b9ceb6d07f455c1655e",
+      "baseline_sha256": "2a91020e2b849fb77ffaa480aec49e4c82a2431fc7430f35936b778ca824c86e",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 7,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 89,
+      "optimized_sha256": "62604b2ef602ce8f161b7c41f49e4c48cbbae996fd25657dc8fd704f1cc18d03",
+      "baseline_sha256": "b9f7b680cb94e8407907033853ca15ed95de1b9927c5c2435c168ee8bbf44c80",
+      "round": 2,
+      "iteration_count": 5,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 8,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 41,
+      "optimized_sha256": "45e1021d85f9e6efac8620e000b3e759f8f12f0222afc25a8b768eaf42f9fe6a",
+      "baseline_sha256": "354f27839c105135b53e21fa2bfbae6eb4f1e9442d30ffe3c8f941b2aab87f61",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        981,
+        961,
+        961,
+        941,
+        921,
+        901,
+        881,
+        861,
+        841,
+        821
+      ],
+      "paper_figure": 6
+    },
+    {
+      "public_id": 9,
+      "source_collection": "vis_sd3_comparison",
+      "source_id": 32,
+      "optimized_sha256": "a989e36c6abb61e3b2e29444c2d6833e7f57e7e2568d97c58ff87846e2d3c9c8",
+      "baseline_sha256": "ea0b53812afa00dc2e4f1c46cbc291f1cf9e2de2303bcd4f32a9f881387079e5",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        1000,
+        987,
+        974,
+        960,
+        945,
+        929,
+        913,
+        895,
+        877,
+        857
+      ],
+      "paper_figure": 5
+    },
+    {
+      "public_id": 10,
+      "source_collection": "vis_sd3_comparison",
+      "source_id": 9,
+      "optimized_sha256": "cba9143a9ac6ee94f7d1f25b11d089a3cc0176c049dd87c36e0e14100fffb758",
+      "baseline_sha256": "216cf60ff9086cfead9e26afbbd350434d5101fdc0fb344c8ed1b2675dda298d",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        1000,
+        987,
+        974,
+        960,
+        945,
+        929,
+        913,
+        895,
+        877,
+        857
+      ],
+      "paper_figure": 5
+    },
+    {
+      "public_id": 11,
+      "source_collection": "vis_sd3_comparison",
+      "source_id": 34,
+      "optimized_sha256": "b7f52a3c950bf842c45d922a904f68792281a464e6b37f29e5df20b334f31ccf",
+      "baseline_sha256": "715b8c14115069d3b8d40f24eccb3714ec5f43da19a21abcc74421b2ac563408",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        1000,
+        987,
+        974,
+        960,
+        945,
+        929,
+        913,
+        895,
+        877,
+        857
+      ],
+      "paper_figure": 5
+    },
+    {
+      "public_id": 12,
+      "source_collection": "vis_sd3_comparison",
+      "source_id": 36,
+      "optimized_sha256": "47a4123e2e64bbc09a1d327ef0eeac7da1cad6e208b58855fc2ce516c54c77e9",
+      "baseline_sha256": "7f500c90aecf55f59f495140cb10e938a54d1c2a27b54d4ad7597f8305142974",
+      "round": 0,
+      "iteration_count": 5,
+      "timesteps": [
+        1000,
+        987,
+        974,
+        960,
+        945,
+        929,
+        913,
+        895,
+        877,
+        857
+      ],
+      "paper_figure": 5
+    }
+  ],
+  "heroes": [
+    {
+      "id": 1,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 41,
+      "paper_figure": 6
+    },
+    {
+      "id": 2,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 80,
+      "paper_figure": 6
+    },
+    {
+      "id": 3,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 3,
+      "paper_figure": 6
+    },
+    {
+      "id": 4,
+      "source_collection": "vis_sd14_comparison",
+      "source_id": 96,
+      "paper_figure": 6
+    }
+  ]
+}

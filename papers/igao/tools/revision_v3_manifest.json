@@ -1,0 +1,74 @@
+{
+  "revision": 3,
+  "base_project": "C:\\Users\\Administrator\\Desktop\\homepage\\igao.github.io-v2",
+  "hero_sources": [
+    {
+      "output": "assets/hero/2/baseline.webp",
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd14_comparison\\assets\\098\\baseline.png",
+      "source_sha256": "9e43a7056ebd503a9f78973943a5c8fb92f16bf5fd065247f385394e00b2e525",
+      "pixel_identical": true
+    },
+    {
+      "output": "assets/hero/2/optimized.webp",
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd14_comparison\\assets\\098\\optimized.png",
+      "source_sha256": "2c4020cf3db3f9a30cefc4a6f6123a8620c110714ea2c15b6db589130aa09ac5",
+      "pixel_identical": true
+    },
+    {
+      "output": "assets/hero/3/baseline.webp",
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd3_comparison_2023\\assets\\064\\baseline.png",
+      "source_sha256": "def41871c05011576ed407c5d69207a8f72f6e9215e0287e5579f563a89e5149",
+      "pixel_identical": true
+    },
+    {
+      "output": "assets/hero/3/optimized.webp",
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd3_comparison_2023\\assets\\064\\optimized.png",
+      "source_sha256": "786e3010eafb18fd96e1696ff55c35fffa0701d860e6a862c7bee7ab8ba8627a",
+      "pixel_identical": true
+    },
+    {
+      "output": "assets/hero/4/baseline.webp",
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd3_comparison\\assets\\048\\baseline.png",
+      "source_sha256": "5faf376e13e1a7330715770aade32c1c70df1786cae1bcf4ed49ca9dc3d31f46",
+      "pixel_identical": true
+    },
+    {
+      "output": "assets/hero/4/optimized.webp",
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd3_comparison\\assets\\048\\optimized.png",
+      "source_sha256": "2f5f270652e979ea147c8b5f0c8f9de1a473e8bc585e9b2f1b50bb47b372cd2f",
+      "pixel_identical": true
+    },
+    {
+      "output": "assets/hero/5/baseline.webp",
+      "source": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\codex-clipboard-59ecee78-1083-4565-804f-78924eeb9e7e.png",
+      "source_sha256": "c6296be2df13f02bf7da9233e56f648f7e0e5ea34b9201c0961cd0eb8f980c97",
+      "pixel_identical": true
+    },
+    {
+      "output": "assets/hero/5/optimized.webp",
+      "source": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\codex-clipboard-63d874c7-8f30-4d44-8610-d3ec4f2cb4c2.png",
+      "source_sha256": "15a7c76b68ea504e7f83d7fc610c74579309b9ea4be787c9e789cea6002cd8ac",
+      "pixel_identical": true
+    }
+  ],
+  "analysis_sources": [
+    {
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd3_comparison_2023\\cases\\ID053\\comparison.svg",
+      "source_sha256": "a19e5e3fcabf286908e15b413f86e330f65e86b61c40f7d6b562282cfa31abc7",
+      "output": "assets/figures/attention_evolution_train.svg",
+      "modifications": [
+        "Baseline (SD3) label replaced with Base",
+        "Embedded PNGs losslessly encoded as WebP"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\Desktop\\CVPR2027\\vis_sd3_comparison_2023\\cases\\ID055\\comparison.svg",
+      "source_sha256": "8c1c144d5689b609b0f34e7f800e9854203d2c6f85bb67168d8b0f5d093736fd",
+      "output": "assets/figures/attention_evolution_lotus.svg",
+      "modifications": [
+        "Baseline (SD3) label replaced with Base",
+        "Embedded PNGs losslessly encoded as WebP"
+      ]
+    }
+  ]
+}

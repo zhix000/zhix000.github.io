@@ -1,0 +1,30 @@
+{
+  "revision": 3,
+  "date": "2026-12-06",
+  "source_v2_preserved": true,
+  "hero_pairs": 5,
+  "desktop_visible_pairs": 5,
+  "homepage_iqa_rows": 3,
+  "iqa_cases": 20,
+  "attention_cases": 12,
+  "two_stage_summary_figures": 2,
+  "bibtex_matches_user_text": true,
+  "first_hero_pair_unchanged": true,
+  "all_static_links_exist": true,
+  "all_webp_assets_decode": true,
+  "browser_verification": {
+    "tool": "cua_repl",
+    "new_hero_images_loaded": true,
+    "slider_keyboard_response": true,
+    "two_stage_figures_and_lightbox": true,
+    "structured_attention_tab_switching": true,
+    "bibtex_navigation": true,
+    "copy_bibtex_clipboard_exact": true,
+    "mobile_390px_navigation_and_no_overflow": true,
+    "viewport_reset": true,
+    "console_errors": [],
+    "five_pairs_share_one_desktop_row_at_1280px": true,
+    "mobile_wraps_all_five_pairs_without_pagination": true
+  },
+  "showcase_pagination": false
+}

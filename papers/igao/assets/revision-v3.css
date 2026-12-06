@@ -1,0 +1,21 @@
+/* Revision 3: supplied image pairs, two-stage attention figures and citation. */
+.showcase-band{padding-top:30px}
+.teaser-pairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row;gap:18px;overflow:visible;padding:4px 2px 6px}
+.teaser-pairs>figure{min-width:0;margin:0}
+.showcase-footer{margin-top:18px;display:grid;grid-template-columns:1fr auto}
+.showcase-footer>a{justify-self:end}
+.evolution-examples{display:grid;gap:30px;margin-top:27px}
+.evolution-examples .figure{margin:0}
+.evolution-example a{display:block;border:1px solid #e4e8ee;border-radius:8px;overflow:hidden;background:#fff;padding:12px 8px}
+.evolution-example img{display:block;width:100%;height:auto}
+.citation-section{scroll-margin-top:95px;background:#fff;padding-top:64px;padding-bottom:68px}
+.citation-section .section-heading{align-items:center;margin-bottom:24px}
+.copy-bibtex{display:inline-flex;align-items:center;gap:9px;flex-shrink:0;font-size:13px;background:#fff;min-height:41px;padding:9px 18px}
+.copy-bibtex svg{flex-shrink:0}
+.citation-code{background:#f5f6f8;border:1px solid #e5e8ee;border-radius:9px;margin:0;padding:27px 30px;overflow-x:auto;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.citation-code code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:14px;line-height:1.85;color:#394655}
+.copy-status{font-size:12px;line-height:1.5;color:#536b5e;min-height:18px;margin:10px 0 0}
+@media(max-width:1150px){.site-nav{gap:16px;font-size:12px}}
+@media(max-width:950px){.teaser-pairs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.teaser-pairs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.showcase-band{padding-top:22px}.showcase-footer{font-size:11px}.site-nav{gap:18px 22px;font-size:14px}.evolution-examples{gap:19px;margin-top:20px}.evolution-example a{padding:8px 3px;border-radius:5px}.citation-section{padding:44px 0}.citation-section .section-heading{display:flex;gap:12px;align-items:center}.citation-code{padding:18px 16px}.citation-code code{font-size:12px;line-height:1.85}.copy-bibtex{font-size:11px;min-height:36px;padding:8px 12px;gap:7px}.copy-bibtex svg{width:14px;height:14px}}
+@media(max-width:520px){.showcase-footer{column-gap:10px}.showcase-footer>a{max-width:150px;text-align:right}}

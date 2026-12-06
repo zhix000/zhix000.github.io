@@ -1,0 +1,38 @@
+{
+  "revision": 2,
+  "date": "2026-12-05",
+  "original_project_preserved": true,
+  "hero_pairs": 4,
+  "homepage_iqa_rows": 3,
+  "iqa_cases": 20,
+  "attention_cases": 12,
+  "attention_source_archives": {
+    "SD1.4": 8,
+    "SD3": 4
+  },
+  "visible_model_versions_in_case_ui": false,
+  "lossless_native_iqa_crops": 120,
+  "scientific_result_scopes": [
+    "quality and composition",
+    "MS COCO fidelity",
+    "stage ablation"
+  ],
+  "supplementary_views": [
+    "structured attention",
+    "spatial rebalancing",
+    "resource usage"
+  ],
+  "browser_verification": {
+    "tool": "cua_repl",
+    "all_20_iqa_six_column_cases": true,
+    "all_12_attention_cases_three_channels": true,
+    "native_capture_sequences_and_repeated_timesteps": true,
+    "slider_and_model_selection": true,
+    "playback": true,
+    "figure_and_sprite_zoom": true,
+    "mobile_390x844_no_page_overflow": true,
+    "viewport_override_reset": true,
+    "browser_console_errors": []
+  },
+  "paper_copy_identical": true
+}

@@ -1,0 +1,42 @@
+- id: "ma-clip"
+  short_title: "MA-CLIP"
+  title: "Beyond Cosine Similarity: Magnitude-Aware CLIP for No-Reference Image Quality Assessment"
+  venue: "AAAI 2026"
+  authors: ["Zhicheng Liao", "Dongxu Wu", "Zhenshan Shi", "Sijie Mai", "Hanwei Zhu", "Lingyu Zhu", "Yuncheng Jiang", "Baoliang Chen"]
+  summary: "Complementing semantic similarity with feature magnitude for training-free image quality assessment."
+  citation: "Proceedings of the AAAI Conference on Artificial Intelligence, 40(9): 6934–6942, 2026."
+  image: "/images/ma-clip-overview.png"
+  image_alt: "Comparison of cosine similarity and feature magnitude as perceptual quality cues"
+  figure_caption: "Complementary quality cues"
+  method_image: "/images/ma-clip.png"
+  paper_url: "https://doi.org/10.1609/aaai.v40i9.37627"
+  arxiv: "https://arxiv.org/abs/2511.09948"
+  code: "https://github.com/zhix000/MA-CLIP"
+  bib_file: "/files/liao2026beyond.bib"
+  bibtex: |
+    @inproceedings{liao2026beyond,
+      title={Beyond Cosine Similarity: Magnitude-Aware CLIP for No-Reference Image Quality Assessment},
+      author={Liao, Zhicheng and Wu, Dongxu and Shi, Zhenshan and Mai, Sijie and Zhu, Hanwei and Zhu, Lingyu and Jiang, Yuncheng and Chen, Baoliang},
+      booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+      volume={40}, number={9}, pages={6934--6942}, year={2026},
+      doi={10.1609/aaai.v40i9.37627}
+    }
+- id: "agqg"
+  short_title: "AGQG"
+  title: "Plug In, Grade Right: Psychology-Inspired AGIQA"
+  venue: "arXiv 2025"
+  authors: ["Zhicheng Liao", "Baoliang Chen", "Hanwei Zhu", "Lingyu Zhu", "Shiqi Wang", "Weisi Lin"]
+  summary: "Psychology-inspired, plug-and-play quality grading with interpretable unimodal quality distributions."
+  citation: "arXiv preprint arXiv:2512.22780, 2025."
+  image: "/images/agqg.png"
+  image_alt: "Two-branch Arithmetic GRM based Quality Grading framework"
+  figure_caption: "Psychology-inspired quality grading"
+  method_image: "/images/agqg.png"
+  paper_url: "https://arxiv.org/abs/2512.22780"
+  bib_file: "/files/liao2025plug.bib"
+  bibtex: |
+    @article{liao2025plug,
+      title={Plug In, Grade Right: Psychology-Inspired AGIQA},
+      author={Liao, Zhicheng and Chen, Baoliang and Zhu, Hanwei and Zhu, Lingyu and Wang, Shiqi and Lin, Weisi},
+      journal={arXiv preprint arXiv:2512.22780}, year={2025}
+    }

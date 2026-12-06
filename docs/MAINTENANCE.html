@@ -1,0 +1,431 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>维护你的学术主页</title><style>body{max-width:960px;margin:40px auto;padding:0 24px;font:16px/1.8 system-ui;color:#263445}a{color:#224b8d}pre{padding:16px;background:#f3f5f8;overflow:auto}code{font-family:Consolas,monospace}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px 12px}img{max-width:100%}</style><body><h1 id="_1">维护你的学术主页</h1>
+<p>适用版本：<strong>原版布局（已同步紧凑论文卡片）</strong><br />
+项目位置：<code>C:\Users\Administrator\Desktop\homepage\zhicheng-liao-homepage</code><br />
+文档更新：2026-12-06</p>
+<p>这份操作文档对应你当前的源码，而不只是一般的模板教程。它涵盖修改资料、更新论文、加入论文项目页、预览、发布和排错。当前两个版本内容管理方式相同，主要差别是样式文件和个人介绍的写法。</p>
+<h2 id="_2">一、先分清三件事</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>在哪里</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源码</td>
+<td>本项目根目录的 <code>_config.yml</code>、<code>_pages/</code>、<code>_data/</code> 等</td>
+<td>日常修改这些文件</td>
+</tr>
+<tr>
+<td>本地预览</td>
+<td><code>preview/index.html</code></td>
+<td>从源码生成，用来检查效果</td>
+</tr>
+<tr>
+<td>线上网站</td>
+<td><code>https://zhix000.github.io/</code></td>
+<td>上传源码并完成 GitHub Pages 构建后得到的网站</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不要把 <code>preview/index.html</code> 当成长期维护的源码。</strong> 直接改预览，下一次运行生成工具就会覆盖。也不要把 <code>C:\Users\...</code> 或 <code>file:///C:/...</code> 写进线上网页链接。</p>
+<p>你有两套个人主页版本。部署时选其中一套作为仓库根目录，不能把两个版本的 <code>_config.yml</code>、<code>_pages/about.md</code> 混着上传到同一位置。给每篇论文增加 <code>papers/项目名/</code> 目录，不需要再建一个 GitHub 账户。</p>
+<h2 id="_3">二、修改信息时应该打开哪个文件？</h2>
+<table>
+<thead>
+<tr>
+<th>要修改的内容</th>
+<th>编辑位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>姓名、邮箱、头像、学校简介、GitHub、Scholar</td>
+<td><code>_config.yml</code> → <code>author</code></td>
+</tr>
+<tr>
+<td>正文自我介绍、研究兴趣、导师</td>
+<td><code>_pages/about.md</code> 开头的介绍部分</td>
+</tr>
+<tr>
+<td>News、获奖信息、教育经历</td>
+<td><code>_pages/about.md</code> 对应章节</td>
+</tr>
+<tr>
+<td>论文名称、作者、会议、缩略图、资源链接</td>
+<td><code>_data/publications.yml</code></td>
+</tr>
+<tr>
+<td>论文弹窗中的 BibTeX</td>
+<td><code>_data/publications.yml</code> → <code>bibtex</code></td>
+</tr>
+<tr>
+<td>可下载的 BibTeX / PDF</td>
+<td><code>files/</code></td>
+</tr>
+<tr>
+<td>头像与个人主页论文缩略图</td>
+<td><code>images/</code></td>
+</tr>
+<tr>
+<td>一篇论文自己的项目网站</td>
+<td><code>papers/项目名/index.html</code> 及其 <code>assets/</code></td>
+</tr>
+<tr>
+<td>顶部菜单名称、锚点</td>
+<td><code>_data/navigation.yml</code></td>
+</tr>
+<tr>
+<td>导航栏左侧的 Homepage 文字</td>
+<td><code>_includes/masthead.html</code></td>
+</tr>
+<tr>
+<td>本版的外观微调</td>
+<td><code>assets/css/research-upgrade.css</code>；论文卡片覆盖样式为 <code>assets/css/publication-format.css</code></td>
+</tr>
+</tbody>
+</table>
+<p>两份项目的论文卡片都由 <code>_data/publications.yml</code> 自动生成。<strong>不要在生成后的 HTML 中逐张手工添加论文。</strong></p>
+<h2 id="_4">三、修改个人信息</h2>
+<h3 id="1">1. 修改资料栏</h3>
+<p>打开 <code>_config.yml</code>，例如：</p>
+<pre><code class="language-yaml">author:
+  name          : &quot;Zhicheng Liao&quot;
+  avatar        : &quot;images/profile.jpg&quot;
+  bio           : &quot;M.S. Student&lt;br&gt;School of Computer Science&lt;br&gt;South China Normal University&quot;
+  email         : &quot;zcliao@m.scnu.edu.cn&quot;
+  github        : &quot;zhix000&quot;
+  googlescholar : &quot;https://scholar.google.com/citations?user=pYJxwA8AAAAJ&amp;hl=en&quot;
+  location      : &quot;Guangzhou, China&quot;
+  pronouns      : &quot;&quot;
+</code></pre>
+<p><code>github</code> 只填用户名；Scholar 填完整 URL。<code>&lt;br&gt;</code> 控制资料栏中的换行。代词字段目前留空，因此不会显示。YAML 使用空格缩进，不能用 Tab。</p>
+<h3 id="2">2. 修改正文和导师</h3>
+<p>打开 <code>_pages/about.md</code> 顶部的介绍段落。此版本使用 Markdown，例如：</p>
+<pre><code class="language-markdown">Hi! I am **Zhicheng Liao**, an M.S. student ... advised by Prof. **Baoliang Chen**.
+</code></pre>
+<p>在保留 front matter（顶部两条 <code>---</code> 之间的配置）的情况下，修改正文文字即可。</p>
+<p>当前导师姓名为 <strong>Baoliang Chen</strong>。如果更改教育阶段或身份，需要同时检查资料栏 <code>bio</code>、正文介绍和 Education，避免三处不一致。</p>
+<h3 id="3">3. 更换头像</h3>
+<p>把新照片放进 <code>images/</code>，在 <code>_config.yml</code> 更新 avatar 路径即可。当前头像来自你提供的 <code>scholar.jpg</code>，图片文件未改动；圆角及面部裁切由 CSS 完成。</p>
+<p>如果新照片的构图不同，调整本版样式中的 <code>div.author__avatar img</code>：<code>object-position</code>、<code>transform</code> 和 <code>transform-origin</code>。建议另外保留原片；上线使用的副本可适当缩小压缩，以改善加载速度。</p>
+<h2 id="_5">四、添加一篇论文：完整操作</h2>
+<h3 id="1_1">1. 准备文件</h3>
+<p>例如新增项目标识为 <code>new-work</code>，先准备：</p>
+<pre><code class="language-text">images/new-work-overview.png   # 个人主页中的论文预览图
+images/new-work-method.png     # 点 Method 后展示的框架图
+files/new-work.bib             # 可下载的 BibTeX
+files/new-work.pdf             # 可选：可公开的论文 PDF
+</code></pre>
+<p>如果只有一张图，overview 和 method 可以填同一路径。路径和文件名区分大小写，尽量使用英文小写与连字符。</p>
+<h3 id="2-publicationsyml">2. 在 publications.yml 增加一条记录</h3>
+<p>将以下示例放在 <code>_data/publications.yml</code> 最上方；页面按文件中的顺序展示。下面是<strong>结构示例</strong>，标题、年份、作者及链接都需要换成真实信息。</p>
+<pre><code class="language-yaml">- id: &quot;new-work&quot;
+  short_title: &quot;New Work&quot;
+  title: &quot;Your Actual Paper Title&quot;
+  venue: &quot;Actual Conference YEAR&quot;
+  authors: [&quot;Zhicheng Liao&quot;, &quot;Coauthor One&quot;, &quot;Coauthor Two&quot;]
+  summary: &quot;One concise sentence about the main contribution.&quot;
+  citation: &quot;Full conference or journal citation, YEAR.&quot;
+  image: &quot;/images/new-work-overview.png&quot;
+  image_alt: &quot;Description of the research overview&quot;
+  figure_caption: &quot;Research overview&quot;
+  method_image: &quot;/images/new-work-method.png&quot;
+  paper_url: &quot;https://arxiv.org/abs/ACTUAL_ARXIV_ID&quot;
+  project: &quot;/papers/new-work/&quot;
+  code: &quot;https://github.com/zhix000/ACTUAL_REPOSITORY&quot;
+  bib_file: &quot;/files/new-work.bib&quot;
+  bibtex: |
+    @inproceedings{your_actual_key,
+      title={Your Actual Paper Title},
+      author={Liao, Zhicheng and Actual, Coauthor},
+      booktitle={Actual Conference Name},
+      year={YEAR}
+    }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>是否需要</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>必填</td>
+<td>每篇唯一；建议英文小写和连字符，不能与页面其他 ID 重复</td>
+</tr>
+<tr>
+<td><code>short_title</code>、<code>title</code>、<code>venue</code>、<code>authors</code></td>
+<td>必填</td>
+<td>简称、正式标题、真实发表状态、作者顺序</td>
+</tr>
+<tr>
+<td><code>summary</code>、<code>citation</code></td>
+<td>建议填写</td>
+<td>一句话介绍和正式出处</td>
+</tr>
+<tr>
+<td><code>image</code>、<code>image_alt</code>、<code>figure_caption</code></td>
+<td>必填</td>
+<td>预览图、无障碍替代文字、图下的简短说明</td>
+</tr>
+<tr>
+<td><code>method_image</code></td>
+<td>必填</td>
+<td>当前卡片始终展示 Method；可以与 image 相同</td>
+</tr>
+<tr>
+<td><code>paper_url</code></td>
+<td>必填</td>
+<td>Paper 按钮与论文标题的链接；建议填完整 HTTPS 地址</td>
+</tr>
+<tr>
+<td><code>project</code> 或 <code>website</code></td>
+<td>可选</td>
+<td>论文项目页；本次已给两份主页补齐支持</td>
+</tr>
+<tr>
+<td><code>arxiv</code>、<code>code</code></td>
+<td>可选</td>
+<td>没有就删除该字段，不要留下示例地址</td>
+</tr>
+<tr>
+<td><code>bib_file</code>、<code>bibtex</code></td>
+<td>必填</td>
+<td>下载文件和弹窗内容；两处保持一致</td>
+</tr>
+</tbody>
+</table>
+<p><code>project</code> 优先于 <code>website</code>。二者作用相同，通常只写 <code>project</code> 即可。没有这两个字段时，不显示 Project 按钮。只有预印本时写 <code>arXiv YEAR</code>；论文接收或正式发表后，再同步更新 venue、citation、BibTeX 和 News。</p>
+<p>自己姓名与 <code>_config.yml</code> 中的 <code>author.name</code> 完全一致时，页面会自动加粗。共同一作、通讯作者符号应以论文真实信息为准。</p>
+<h3 id="3-bibtex">3. BibTeX 要改两处</h3>
+<p><code>publications.yml</code> 中的 <code>bibtex</code> 用于弹窗与复制，<code>files/new-work.bib</code> 用于下载。修改其中一个不会自动更新另一个。建议复制同一段 BibTeX 到两处，避免正文、弹窗与下载版本不一致。</p>
+<h3 id="4">4. 重新生成并检查</h3>
+<pre><code class="language-powershell">python tools/build_preview.py --serve
+</code></pre>
+<p>打开 <code>http://127.0.0.1:8000/</code>，检查新卡片的作者顺序、图片、Paper / Project / Code、图片放大、BibTeX 复制和下载。</p>
+<h2 id="papers">五、把论文项目主页放到 papers/项目名/</h2>
+<p>你参考的 <a href="https://linzhiqiu.github.io/papers/chai/">CHAI 页面</a> 是个人站点中的一个独立论文项目页。你也可以采用类似 URL 组织方式，但使用自己的论文内容与设计。这里不是复制 CHAI 的论文内容或源码。</p>
+<h3 id="1_2">1. 文件与线上地址的对应关系</h3>
+<table>
+<thead>
+<tr>
+<th>本地源码文件</th>
+<th>GitHub Pages 构建后的访问地址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个人主页 <code>_pages/about.md</code>（permalink 为 <code>/</code>）</td>
+<td><code>https://zhix000.github.io/</code></td>
+</tr>
+<tr>
+<td><code>papers/new-work/index.html</code></td>
+<td><code>https://zhix000.github.io/papers/new-work/</code></td>
+</tr>
+<tr>
+<td><code>papers/new-work/assets/teaser.svg</code></td>
+<td><code>https://zhix000.github.io/papers/new-work/assets/teaser.svg</code></td>
+</tr>
+</tbody>
+</table>
+<p>目录结构建议：</p>
+<pre><code class="language-text">你的个人主页项目根目录/
+├── _config.yml
+├── _pages/about.md
+├── _data/publications.yml
+├── images/
+├── files/
+└── papers/
+    ├── new-work/
+    │   ├── index.html
+    │   └── assets/
+    │       ├── style.css
+    │       ├── teaser.svg
+    │       ├── method.png      # 自己添加
+    │       └── demo.mp4        # 可选
+    └── another-paper/
+        ├── index.html
+        └── assets/
+</code></pre>
+<p><strong><code>papers/</code> 放在项目根目录，不放在 <code>preview/</code> 或 <code>docs/</code> 内。</strong> 文件夹名称就是 URL 的一部分：<code>new-work</code> 可以换成 <code>ma-clip</code>、<code>agqg</code>、<code>igao</code> 等实际项目简称。</p>
+<h3 id="2_1">2. 使用附带的项目页模板</h3>
+<p>两份项目都附带 <code>docs/templates/paper-page/</code>。这是带占位文字的静态模板，包括标题、作者、资源区、Abstract、方法图、结果展示与 Citation；它不是你已经完成的论文页面，也没有加入个人主页的论文列表。</p>
+<p>在项目根目录运行：</p>
+<pre><code class="language-powershell">python tools/new_paper_page.py new-work
+</code></pre>
+<p>这个命令会将模板复制到 <code>papers/new-work/</code>。只允许英文小写、数字和连字符；如果该目录已经存在，会停止，<strong>不会覆盖已有论文项目页</strong>。</p>
+<p>然后修改：</p>
+<ol>
+<li><code>papers/new-work/index.html</code>：真实标题、作者、单位、摘要、方法、结果、引用。</li>
+<li><code>papers/new-work/assets/</code>：自己的图片、视频、CSS。</li>
+<li>资源区目前是不可点击的提示文字；将对应 <code>&lt;span&gt;</code> 替换成真实链接，例如：</li>
+</ol>
+<pre><code class="language-html">&lt;a class=&quot;resource&quot; href=&quot;https://arxiv.org/abs/ACTUAL_ID&quot;&gt;Paper&lt;/a&gt;
+&lt;a class=&quot;resource&quot; href=&quot;https://github.com/zhix000/ACTUAL_REPOSITORY&quot;&gt;Code&lt;/a&gt;
+</code></pre>
+<p>没有的资源直接删掉，不要放假链接。填好内容后删除模板顶部的占位提示。不要把 <code>new-work</code> 示例名称或 YEAR、Coauthor、Replace 等占位内容直接发布。</p>
+<h3 id="3-project">3. 在个人主页卡片里加 Project</h3>
+<p>在这篇论文对应的 YAML 记录中填写：</p>
+<pre><code class="language-yaml">project: &quot;/papers/new-work/&quot;
+</code></pre>
+<p>本次已经在两个版本的 <code>_pages/about.md</code> 加入可选字段渲染，无需再手工改 HTML 卡片。重新生成后，Paper 旁边就会出现 Project。</p>
+<p>如果项目网站已经单独发布，也可以直接写完整地址：</p>
+<pre><code class="language-yaml">project: &quot;https://YOUR_PROJECT_DOMAIN/&quot;
+</code></pre>
+<p><code>Paper</code> 指向论文正文，<code>Project</code> 指向图文展示网站，<code>Code</code> 指向代码仓库。三个链接可以不同，不要把自己的 GitHub 账户页当成每篇论文的代码仓库。</p>
+<h3 id="4_1">4. 检查本地项目页</h3>
+<p>运行预览服务后访问：</p>
+<pre><code class="language-text">http://127.0.0.1:8000/                  # 个人主页
+http://127.0.0.1:8000/papers/new-work/  # 论文项目页
+</code></pre>
+<p>预览工具已支持把根目录 <code>papers/</code> 同步复制到 <code>preview/papers/</code>。修改源码后重新生成，再刷新；服务不会自动监控文件变化。可以按 Ctrl+C 停止，再运行相同命令。</p>
+<p>直接双击 <code>preview/index.html</code> 时，项目目录链接在 file:// 模式下未必自动打开 index.html，因此项目页联调优先使用上面的 HTTP 服务。</p>
+<h3 id="5-igao">5. 使用已有项目网站：例如你已经做好的 IGAO 页面</h3>
+<p>如果已有一套独立静态项目站点，可以把它的<strong>可发布静态文件</strong>放进 <code>papers/igao/</code>：</p>
+<pre><code class="language-text">papers/igao/
+├── index.html
+├── iqa.html
+├── attention.html
+└── assets/
+</code></pre>
+<p>例如你现有的 IGAO 项目包含这些文件时，应连同 assets 一起复制，不能只复制 index.html。对应论文记录填写 <code>project: "/papers/igao/"</code>，然后预览和发布。</p>
+<p>不要把另一份个人主页的 <code>_config.yml</code>、<code>.git/</code>、node_modules、运行缓存或整个源码工程混进论文展示目录。若是 React/Vite/其他前端框架，应先得到可发布的静态构建产物，并将构建基础路径设置为实际子目录；开发服务器源码不能直接当作静态网页上传。</p>
+<h2 id="_6">六、项目子目录里的链接怎么写？</h2>
+<h3 id="_7">项目页自己的资源：使用相对路径</h3>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/style.css&quot;&gt;
+&lt;img src=&quot;assets/method.png&quot; alt=&quot;Method overview&quot;&gt;
+&lt;video controls preload=&quot;metadata&quot; poster=&quot;assets/poster.jpg&quot;&gt;
+  &lt;source src=&quot;assets/demo.mp4&quot; type=&quot;video/mp4&quot;&gt;
+&lt;/video&gt;
+&lt;a href=&quot;../../&quot;&gt;Personal homepage&lt;/a&gt;
+</code></pre>
+<p>在 <code>papers/new-work/index.html</code> 里，<code>assets/method.png</code> 指向当前项目的 assets；<code>../../</code> 返回个人主页。不要误写 <code>/assets/method.png</code>，那会指向整个个人站点根目录的 assets，而不是当前项目目录。</p>
+<h3 id="_8">个人主页的数据字段：内部路径使用站点路径</h3>
+<p><code>publications.yml</code> 使用 <code>/images/...</code>、<code>/files/...</code>、<code>/papers/...</code>；主页模板会经 <code>relative_url</code> 处理。完整 HTTPS 项目地址则作为外部链接直接使用。</p>
+<h3 id="jekyll">静态页面与 Jekyll 页面的区别</h3>
+<p>推荐的论文项目页是普通 HTML，文件开头<strong>不写</strong> <code>---</code> YAML front matter，也不使用 <code>{{ ... }}</code> Liquid 表达式。这样它与个人主页的侧栏布局相互独立，按静态文件发布。<a href="https://jekyllrb.com/docs/static-files/">Jekyll 静态文件说明</a></p>
+<p>如果将来确实要用 Jekyll 布局或 <code>permalink</code> 构建项目页，那是另一种做法，需要正确配置 front matter，并用原生 Jekyll 检查输出。本项目的 Python 工具只渲染当前个人主页用到的 Liquid/Markdown 子集，复制 papers 中的静态页面，不代替整个 Jekyll 构建系统。<a href="https://jekyllrb.com/docs/permalinks/">Jekyll permalink 说明</a></p>
+<h2 id="news">七、修改 News、奖项、教育与导航</h2>
+<p>这些内容仍在 <code>_pages/about.md</code>，不是 <code>_data/timeline.yml</code>（timeline.yml 属于另一份独立 refined 设计，不是本指南的两个版本）。</p>
+<p>本版 News 使用 Markdown 列表，在 <code>_pages/about.md</code> 的 <code># 🔥 News</code> 标题下添加：</p>
+<pre><code class="language-markdown">- *YEAR*: Our paper **Actual Title** was accepted at **Actual Conference**.
+</code></pre>
+<p>将 YEAR 等示例值替换成真实信息。新增消息放在最前面。</p>
+<p>原版的 Education / Honors 使用 Markdown 列表；侧栏美化版则在英文 HTML 标题后保留 Markdown 列表。更新时保持现有写法即可。日期只写你能确认的精度；未知年份不要补写。</p>
+<p>顶部链接在 <code>_data/navigation.yml</code>。当前锚点为：</p>
+<pre><code class="language-yaml">main:
+  - title: &quot;About Me&quot;
+    url: &quot;/#about-me&quot;
+  - title: &quot;News&quot;
+    url: &quot;/#-news&quot;
+  - title: &quot;Publications&quot;
+    url: &quot;/#-publications&quot;
+  - title: &quot;Honors and Awards&quot;
+    url: &quot;/#-honors-and-awards&quot;
+  - title: &quot;Education&quot;
+    url: &quot;/#-education&quot;
+</code></pre>
+<p>改显示文字不必同时改锚点；但改了正文中的 ID，就必须同步更改 URL。侧栏美化版的 <code>assets/js/classic-navigation.js</code> 负责避免固定导航遮挡标题，通常无需修改。</p>
+<h2 id="_9">八、预览、发布和更新流程</h2>
+<h3 id="1-python">1. 只有 Python 也能预览当前页面</h3>
+<p>在本项目根目录打开终端：</p>
+<pre><code class="language-powershell">python -m pip install -r requirements-preview.txt
+python tools/build_preview.py --serve
+</code></pre>
+<p>若 8000 端口被占用：</p>
+<pre><code class="language-powershell">python tools/build_preview.py --serve --port 8001
+</code></pre>
+<p>只生成文件：<code>python tools/build_preview.py</code>。工具不会删除 preview 里已经不再存在于源码的旧文件；如果你删除或改名过项目目录，不要把残留预览当作已经发布的源码。正式发布使用源文件，不上传 preview。</p>
+<h3 id="2-jekyll">2. 原生 Jekyll 预览</h3>
+<p>安装 Ruby 与 Bundler 后运行：</p>
+<pre><code class="language-powershell">bundle install
+bundle exec jekyll serve --host 127.0.0.1 --port 4000
+</code></pre>
+<p>打开 <code>http://127.0.0.1:4000/</code> 和 <code>/papers/new-work/</code>。改 <code>_config.yml</code> 后重启。当前交付验证使用 Python 预览；本地环境尚未安装 Ruby/Jekyll，因此没有将 Python 预览表述为原生 Jekyll 构建验证。</p>
+<h3 id="3-zhix000githubio">3. 发布到 zhix000.github.io</h3>
+<p>配置已经是：</p>
+<pre><code class="language-yaml">repository : &quot;zhix000/zhix000.github.io&quot;
+url        : &quot;https://zhix000.github.io&quot;
+baseurl    : &quot;&quot;
+</code></pre>
+<p>把<strong>选定版本的源码内容</strong>放入 <code>zhix000/zhix000.github.io</code> 仓库根目录。根目录应直接看到 <code>_config.yml</code>、<code>_pages/</code>、<code>_data/</code>、<code>papers/</code>；不能再多套一层本地项目文件夹。</p>
+<p>在 GitHub 仓库选择 <strong>Settings → Pages → Build and deployment → Deploy from a branch → main → /(root)</strong>。如果你的默认分支不是 main，选择实际分支。构建状态在 Pages / Actions 中查看。<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub 官方发布源说明</a></p>
+<p>本项目使用 Jekyll，根目录不要新增 <code>.nojekyll</code>，也不要把预览 index.html 复制到根目录去与 <code>_pages/about.md</code> 的 <code>/</code> 输出竞争。已有仓库中如果有旧的根 index.html，先确认它是否是旧生成文件，再处理；不要误删其他真实页面。<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub Pages 创建说明</a></p>
+<p>两份源码使用相同的发布地址。换用另一个版本时，保留你已经维护好的 <code>papers/</code>、个人数据、CNAME（如果使用）和自定义资源，再更新对应布局与样式。</p>
+<h3 id="4_2">4. 以后日常更新</h3>
+<p>如果已经 clone 并连接自己的仓库：</p>
+<pre><code class="language-powershell">git status
+git add _config.yml _pages _data images files papers assets _includes _layouts tools docs
+git commit -m &quot;Update publications and project pages&quot;
+git push
+</code></pre>
+<p>没有改到的目录可以不写；某个目录还不存在时不要把它放进 git add。GitHub 网页编辑器也可以修改单个文件并提交。每次提交前检查 git status，确认提交的是这次需要的内容。</p>
+<p>发布只针对你实际 push 的仓库；修改桌面文件不会自动同步线上站点。本次操作没有替你创建远程仓库、上传或发布。</p>
+<h2 id="_10">九、发布前检查与常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>修改后没有变化</td>
+<td>是否只改了 preview？是否重新运行生成？是否刷新缓存？线上是否已 push 并构建成功？</td>
+</tr>
+<tr>
+<td>卡片没有 Project</td>
+<td>字段是否写在对应论文的同一缩进下？路径是否非空？是否修改的是正在使用的版本？</td>
+</tr>
+<tr>
+<td>/papers/new-work/ 404</td>
+<td>是否真的有 papers/new-work/index.html？目录名和大小写是否一致？是否上传到源码根目录？</td>
+</tr>
+<tr>
+<td>项目页图片或 CSS 丢失</td>
+<td>是否漏传 assets？是否误用了 /assets/ 根路径？是否残留 file:/// 或 C:\ 路径？</td>
+</tr>
+<tr>
+<td>页面出现原始 {{ ... }}</td>
+<td>Jekyll 源码是否未经构建就当作静态页面展示？是否把带 front matter 的源码交给了 Python 的静态复制？</td>
+</tr>
+<tr>
+<td>显示个人主页侧栏而非独立项目页</td>
+<td>是否误给项目页加了默认 front matter / 布局？推荐使用不带 front matter 的独立 HTML</td>
+</tr>
+<tr>
+<td>BibTeX 不一致</td>
+<td>YAML 内的 bibtex 与 files/*.bib 是否同时更新？</td>
+</tr>
+<tr>
+<td>YAML 报错</td>
+<td>是否使用 Tab、漏冒号、缩进错误、特殊字符未加引号？</td>
+</tr>
+<tr>
+<td>新论文没有排在最前</td>
+<td>列表按文件顺序，不自动按年份排序</td>
+</tr>
+<tr>
+<td>线上图片仍是旧版</td>
+<td>刷新浏览器缓存，或给新的图片使用新的文件名并更新引用</td>
+</tr>
+</tbody>
+</table>
+<p>发布前至少检查：姓名和作者顺序、发表状态、全部资源链接、Project 返回个人主页、桌面和手机布局、两篇以上论文时的排列、图片加载、BibTeX 复制与下载。视频建议 <code>preload="metadata"</code>，避免首屏自动加载大文件。</p>
+<p>需要回退时，可以查看 <code>git log --oneline</code>，对已发布的某次内容提交使用 <code>git revert 提交号</code> 生成回退提交，然后 push。不要为了回退普通内容使用强制推送。</p>
+<h2 id="_11">十、推荐的长期维护习惯</h2>
+<ul>
+<li>新论文：准备图和 BibTeX → 添加论文记录 → 建项目页 → 本地预览 → 提交发布。</li>
+<li>每篇论文独立放在 <code>papers/英文简称/</code>，资源放在自己的 assets 里，避免互相覆盖。</li>
+<li>所有显示内容以真实资料和论文版本为准；未接收时不写接收会议，未确认年份时不补年份。</li>
+<li>保留源码备份和原始照片；不要把实验数据全集、缓存、node_modules 或无关大文件放进个人主页仓库。</li>
+<li>页面上的模板署名已按你的要求移除；随源码分发的 LICENSE 和第三方许可说明仍保留。</li>
+</ul>
+<p>文档依据当前两份代码编写。CHAI 链接仅用于说明“个人站点 /papers/项目名/”的组织方式；具体网页设计与素材应使用你自己的内容。</p></body></html>

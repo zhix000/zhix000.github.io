@@ -1,0 +1,33 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body>
+
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
+
+    <div id="main" role="main">
+      {% include sidebar.html %}
+    
+      <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+        {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+        <div class="page__inner-wrap">
+          <section class="page__content" itemprop="text">
+            {{ content }}
+          </section>
+        </div>
+      </article>
+    </div>
+
+  <dialog class="citation-dialog" id="citation-dialog" aria-labelledby="citation-title"><form method="dialog"><button class="dialog-close" aria-label="Close citation">×</button></form><p class="eyebrow">Citation</p><h2 id="citation-title">BibTeX</h2><pre><code id="citation-code"></code></pre><div class="dialog-actions"><button class="solid-button" id="copy-citation">Copy citation</button><a class="text-button" id="download-citation" download>Download .bib</a></div><p class="copy-status" id="copy-status" role="status"></p></dialog>
+  <dialog class="figure-dialog" id="figure-dialog" aria-labelledby="figure-title"><form method="dialog"><button class="dialog-close" aria-label="Close figure">×</button></form><h2 id="figure-title">Research overview</h2><img id="figure-image" alt=""></dialog>
+
+    {% include scripts.html %}
+
+  </body>
+</html>

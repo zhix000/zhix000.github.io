@@ -1,0 +1,123 @@
+---
+---
+
+/*
+ *    Minimal Mistakes Jekyll Theme
+ *
+ *  - Michael Rose
+ *  - mademistakes.com
+ *  - https://twitter.com/mmistakes
+ *
+*/
+
+@import "vendor/breakpoint/breakpoint"; // media query mixins
+@import "variables";
+@import "mixins";
+@import "vendor/susy/susy";
+
+@import "reset";
+@import "base";
+
+@import "utilities";
+@import "animations";
+@import "tables";
+@import "buttons";
+@import "notices";
+@import "masthead";
+@import "navigation";
+@import "footer";
+@import "syntax";
+
+@import "forms";
+
+@import "page";
+@import "archive";
+@import "sidebar";
+
+@import "vendor/font-awesome/fontawesome";
+@import "vendor/font-awesome/solid";
+@import "vendor/font-awesome/brands";
+@import "vendor/magnific-popup/magnific-popup";
+@import "print";
+
+.paper-box {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-bottom: 1px #efefef solid;
+    padding: 2em 0 2em 0;
+    
+
+    .paper-box-image{
+        justify-content: center;
+        display: flex;
+        width: 100%;
+        order: 2;
+        img {
+            max-width: 400px;
+            box-shadow: 3px 3px 6px #888;
+            object-fit: cover;
+        }
+    }
+    
+    .paper-box-text{
+        max-width: 100%;
+        order: 1;
+    }
+    
+    @include breakpoint($medium) {
+        .paper-box-image{
+            justify-content: left;
+            min-width: 200px;
+            max-width: 40%;
+            order: 1;
+        }
+        
+        .paper-box-text{
+            justify-content: left;
+            padding-left: 2em;
+            max-width: 60%;
+            order: 2;
+        }
+
+    }
+
+
+}
+
+$scroll_offset : 2em;
+h1:before, .anchor:before { 
+    content: ''; 
+    display: block; 
+    position: relative; 
+    width: 0; 
+    height: $scroll_offset; 
+    margin-top: -$scroll_offset;
+}
+
+.badge {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    position: absolute;
+    margin-top: .5em;
+    margin-left: -.5em;
+    color: white;
+    background-color: #00369f;
+    font-size: .8em;
+}
+/* Profile-specific additions; the AcadHomepage layout and typography are unchanged. */
+.author__pronouns{font-size:.8em;color:#7a8288;margin:.2em 0 .6em;}
+.author__urls li{overflow-wrap:anywhere;}
+.page-credit{font-size:.75em;color:#7a8288;margin-top:3em;}
+.paper-box-image>div{position:relative;width:100%;}
+.paper-box-image img{height:auto;}
+.author__urls-wrapper button[aria-expanded="true"]{background-color:#224b8d;}
+@media (max-width:767px){.paper-box .paper-box-image{order:1;margin-bottom:1.2em;}.paper-box .paper-box-text{order:2;}}
+
+/* Portrait placement: preserve the supplied photograph and crop only in CSS. */
+div.author__avatar{display:block;position:relative;flex-shrink:0;width:175px;height:175px;overflow:hidden;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px #e1e7ee,0 4px 16px rgba(35,58,83,.08);}
+div.author__avatar img{display:block;width:100%;height:100%;max-width:none;min-width:0;padding:0;border:0;border-radius:0;object-fit:cover;object-position:100% 50%;transform:scale(1.5);transform-origin:55% 68%;}
+.author__urls a:hover{color:#224b8d;}
+@media (max-width:1199px){.profile_box{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;}div.author__avatar{width:88px;height:88px;}.author__content{display:block;min-width:0;padding:0;}.author__bio{font-size:.95em;}.author__urls-wrapper{grid-column:1/-1;display:block;margin-left:0;cursor:default;}.author__urls-wrapper button,.author__urls_sm{display:none;}.author__urls{display:flex!important;flex-wrap:wrap;gap:.15em 1em;position:static;margin:.2em 0 0;padding:0;border:0;box-shadow:none;z-index:auto;}.author__urls:before,.author__urls:after{display:none;}.author__urls li{white-space:normal;}.author__urls a{padding-right:0;}}

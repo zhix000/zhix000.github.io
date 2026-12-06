@@ -1,0 +1,15 @@
+{
+  "project": "zhicheng-liao-homepage",
+  "date": "2026-12-06",
+  "checks": [
+    "guide rendering and substitutions",
+    "Python syntax",
+    "existing publications preserved",
+    "template assets",
+    "project creation and overwrite refusal",
+    "invalid path refusal",
+    "internal project and external website links",
+    "paper page preview copying"
+  ],
+  "native_jekyll_build": "not run; Ruby/Jekyll is not installed"
+}

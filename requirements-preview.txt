@@ -1,0 +1,5 @@
+python-liquid>=2,<3
+Markdown>=3.7,<4
+PyYAML>=6,<7
+libsass>=0.23,<1
+beautifulsoup4>=4.12,<5

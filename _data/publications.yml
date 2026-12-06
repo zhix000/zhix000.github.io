@@ -12,6 +12,7 @@
   paper_url: "https://doi.org/10.1609/aaai.v40i9.37627"
   arxiv: "https://arxiv.org/abs/2511.09948"
   code: "https://github.com/zhix000/MA-CLIP"
+  project: "https://maclip-github-io.vercel.app/"
   bib_file: "/files/liao2026beyond.bib"
   bibtex: |
     @inproceedings{liao2026beyond,
@@ -31,9 +32,9 @@
   image: "/images/agqg.png"
   image_alt: "Two-branch Arithmetic GRM based Quality Grading framework"
   figure_caption: "Psychology-inspired quality grading"
-  method_image: "/images/agqg.png"
   paper_url: "https://arxiv.org/abs/2512.22780"
   bib_file: "/files/liao2025plug.bib"
+  project: "https://agqggithubio.vercel.app/"
   bibtex: |
     @article{liao2025plug,
       title={Plug In, Grade Right: Psychology-Inspired AGIQA},

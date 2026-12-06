@@ -17,7 +17,7 @@ Feel free to contact me at [zcliao@m.scnu.edu.cn](mailto:zcliao@m.scnu.edu.cn). 
 # 🔥 News
 - *2026*: Received the **National Scholarship for Graduate Students**.
 - *2026*: **MA-CLIP** was published at **AAAI 2026**.
-- *2025*: Released **Plug In, Grade Right: Psychology-Inspired AGIQA**, an arXiv preprint.
+- *2025*: Released **Plug In, Grade Right: Psychology-Inspired AGIQA**, a pluggable grading module for image quality assessment.
 
 <section class="research-section research-upgrade" id="-publications" aria-labelledby="research-title"><div class="section-heading"><h2 id="research-title">Research &amp; publications</h2><a class="section-link" href="{{ site.author.googlescholar }}">Google Scholar</a></div>
 {% for paper in site.data.publications %}

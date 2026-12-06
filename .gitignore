@@ -5,4 +5,4 @@ push.sh
 preview/
 __pycache__/
 .bundle/
-vendor/
+/vendor/
